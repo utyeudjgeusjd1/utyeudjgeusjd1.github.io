@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1e293b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="风湿量表">
+<link rel="manifest" href="/manifest.json">
+<title>风湿科常用评估量表总入口</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231e3a5f'/%3E%3Ctext x='50' y='68' font-size='50' text-anchor='middle' fill='white'%3E🩺%3C/text%3E%3C/svg%3E">
+<style>
+  .app{
+    --bg:#f3f5f9; --card:#ffffff; --line:#e5eaf1;
+    --tx:#162033; --mute:#5d6b82; --faint:#94a2b8;
+    --sle:#6d28d9; --slel:#f3effe;
+    --ra:#0f766e;  --ral:#e6f6f4;
+    --ss:#0369a1;  --ssl:#e0f2fe;
+    --g:#16a34a; --gl:#e7f7ec; --y:#ca8a04; --yl:#fdf6dc;
+    --o:#ea580c; --ol:#fdeee4; --r:#dc2626; --rl:#fde8e8;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:15px;line-height:1.5;background:#f3f5f9}
+  .app{max-width:560px;margin:0 auto;background:var(--bg);color:var(--tx);min-height:100vh;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+  button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+  a{color:inherit;text-decoration:none}
+  [hidden]{display:none!important}
+
+  /* 置顶全局切换栏（与三个子工具保持一致） */
+  .gnav{position:sticky;top:0;z-index:30;background:rgba(20,30,48,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:calc(6px + env(safe-area-inset-top)) 8px 6px;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;border-bottom:1px solid rgba(255,255,255,.08)}
+  .gnav a{display:flex;align-items:center;justify-content:center;gap:3px;padding:7px 2px;border-radius:9px;font-size:12.5px;font-weight:600;color:rgba(255,255,255,.74);white-space:nowrap;transition:all .15s}
+  .gnav a:active{opacity:.8}
+  .gnav a.on{background:#fff;color:#162033;font-weight:700;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+
+  .hero{background:linear-gradient(135deg,#0f172a 0%,#1e3a5f 55%,#2563eb 100%);color:#fff;padding:18px 18px 52px;position:relative;overflow:hidden}
+  .hero:after{content:"";position:absolute;right:-36px;top:-28px;width:176px;height:176px;border-radius:50%;background:rgba(255,255,255,.07)}
+  .hero h1{margin:0;font-size:20px;font-weight:700;letter-spacing:.4px}
+  .hero p{margin:5px 0 0;font-size:13px;opacity:.86}
+  .hero .badge{display:inline-flex;align-items:center;gap:6px;margin-top:12px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);padding:4px 11px;border-radius:999px;font-size:12px}
+  .wrap{padding:0 14px;margin-top:-36px;position:relative;z-index:1}
+
+  .card{background:var(--card);border-radius:16px;box-shadow:0 2px 12px rgba(15,30,60,.06);margin-bottom:12px;overflow:hidden}
+  .scard{display:block;position:relative;border-top:4px solid transparent;transition:transform .12s}
+  .scard:active{transform:scale(.99)}
+  .scard.sle{border-top-color:var(--sle)}
+  .scard.ra{border-top-color:var(--ra)}
+  .scard.ss{border-top-color:var(--ss)}
+  .sc-main{padding:15px 16px 12px}
+  .sc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .sc-t{display:flex;align-items:center;gap:11px;min-width:0}
+  .sico{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-size:23px;flex:none}
+  .sc-name{font-weight:700;font-size:16.5px;line-height:1.25}
+  .sc-sub{font-size:12.5px;color:var(--mute);margin-top:2px}
+  .go{padding:7px 12px;border-radius:10px;font-size:13px;font-weight:700;white-space:nowrap;flex:none}
+  .sc-desc{font-size:13px;color:var(--mute);margin:10px 0 9px;line-height:1.5}
+  .cuts{display:flex;flex-wrap:wrap;gap:5px}
+  .cut{font-size:11.5px;padding:2px 8px;border-radius:6px;font-weight:600}
+  .sc-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 16px;background:#fafbfd;border-top:1px solid var(--line);font-size:12px;color:var(--mute)}
+  .draft-pill{font-size:11px;font-weight:600;padding:1px 7px;border-radius:999px;background:#fff7ed;color:#c2410c;border:1px solid #fed7aa;white-space:nowrap}
+
+  .card-h{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 10px;gap:10px}
+  .card-h .t{display:flex;align-items:center;gap:9px;font-weight:700;font-size:15.5px}
+  .ico{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;font-size:17px;background:#eef2f8;flex:none}
+  .sub{font-size:12px;color:var(--mute);font-weight:400}
+
+  /* 跨病种记录筛选 */
+  .fpills{display:flex;gap:6px;padding:0 16px 10px;overflow-x:auto}
+  .fpills button{padding:5px 11px;border-radius:999px;font-size:12.5px;font-weight:600;background:#eef2f7;color:var(--mute);white-space:nowrap}
+  .fpills button.on{background:#1e3a5f;color:#fff}
+  .hrow{display:flex;align-items:center;gap:10px;padding:11px 16px;border-top:1px solid var(--line)}
+  .hbadge{min-width:52px;height:42px;padding:0 6px;border-radius:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:14.5px;line-height:1.1;flex:none}
+  .hbadge small{font-size:9.5px;font-weight:600;opacity:.9}
+  .hm{flex:1;min-width:0}
+  .hm .a{font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hm .b{font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .empty{padding:26px 16px;text-align:center;color:var(--faint);font-size:13.5px}
+  .btools{display:flex;gap:8px;padding:10px 16px 14px;border-top:1px solid var(--line)}
+  .btn{padding:9px 12px;border-radius:10px;font-size:13px;font-weight:600;text-align:center;flex:1;background:#eef2f7;color:var(--tx)}
+  .btn:active{opacity:.82}
+
+  /* 速查表 */
+  .qtable{width:100%;border-collapse:collapse;font-size:12.5px}
+  .qtable th,.qtable td{padding:8px 10px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .qtable th{font-size:11.5px;color:var(--mute);background:#fafbfd;font-weight:600}
+  .pwa{padding:12px 16px 14px;font-size:13px;color:var(--mute);line-height:1.65}
+  .pwa b{color:var(--tx)}
+  .disc{font-size:11.5px;color:var(--faint);text-align:center;line-height:1.6;padding:6px 12px 0}
+  .toast{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%) scale(.9);background:rgba(15,25,42,.9);color:#fff;padding:11px 18px;border-radius:12px;font-size:13.5px;z-index:60;opacity:0;pointer-events:none;transition:all .2s;max-width:82%;text-align:center}
+  .toast.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- 全局置顶切换栏 -->
+  <nav class="gnav" aria-label="量表切换">
+    <a class="on" data-slug="">🏠 总入口</a>
+    <a data-slug="sledai">🦋 SLEDAI</a>
+    <a data-slug="das28">✋ DAS28</a>
+    <a data-slug="sjogren">💧 干燥</a>
+  </nav>
+
+  <div class="hero">
+    <h1>风湿免疫科常用评估量表</h1>
+    <p>系统性红斑狼疮 · 类风湿关节炎 · 干燥综合征一站式工具</p>
+    <span class="badge">🔖 收藏本页或添加到主屏幕，顶部随时一键切换</span>
+  </div>
+
+  <div class="wrap">
+
+    <!-- 1. SLEDAI-2000 -->
+    <a class="card scard sle" data-slug="sledai">
+      <div class="sc-main">
+        <div class="sc-top">
+          <div class="sc-t">
+            <span class="sico" style="background:var(--slel)">🦋</span>
+            <div>
+              <div class="sc-name">系统性红斑狼疮 · SLEDAI-2000</div>
+              <div class="sc-sub">24 项临床与实验室指标 · 满分 105 分</div>
+            </div>
+          </div>
+          <span class="go" style="background:var(--slel);color:var(--sle)">评估 →</span>
+        </div>
+        <div class="sc-desc">评估就诊前 10 天内新发、复发或持续存在的 9 大器官系统疾病活动表现，自动计算总分与临床分级建议。</div>
+        <div class="cuts">
+          <span class="cut" style="background:var(--gl);color:var(--g)">0–4 基本无活动</span>
+          <span class="cut" style="background:var(--yl);color:#a16207">5–9 轻度</span>
+          <span class="cut" style="background:var(--ol);color:var(--o)">10–14 中度</span>
+          <span class="cut" style="background:var(--rl);color:var(--r)">≥15 重度</span>
+        </div>
+      </div>
+      <div class="sc-foot"><span id="st_sledai">本机暂无保存记录</span><span id="df_sledai"></span></div>
+    </a>
+
+    <!-- 2. DAS28 -->
+    <a class="card scard ra" data-slug="das28">
+      <div class="sc-main">
+        <div class="sc-top">
+          <div class="sc-t">
+            <span class="sico" style="background:var(--ral)">✋</span>
+            <div>
+              <div class="sc-name">类风湿关节炎 · DAS28</div>
+              <div class="sc-sub">28 关节示意图点选 · ESR / CRP · CDAI / SDAI</div>
+            </div>
+          </div>
+          <span class="go" style="background:var(--ral);color:var(--ra)">评估 →</span>
+        </div>
+        <div class="sc-desc">在全身及放大双手关节图上直接点选压痛与肿胀部位，支持 4 变量/3 变量公式、CDAI/SDAI 及 EULAR 疗效反应判定。</div>
+        <div class="cuts">
+          <span class="cut" style="background:var(--gl);color:var(--g)">&lt;2.6 缓解</span>
+          <span class="cut" style="background:var(--yl);color:#a16207">2.6–3.2 低度</span>
+          <span class="cut" style="background:var(--ol);color:var(--o)">&gt;3.2–5.1 中度</span>
+          <span class="cut" style="background:var(--rl);color:var(--r)">&gt;5.1 高度</span>
+        </div>
+      </div>
+      <div class="sc-foot"><span id="st_das28">本机暂无保存记录</span><span id="df_das28"></span></div>
+    </a>
+
+    <!-- 3. ESSDAI & ESSPRI -->
+    <a class="card scard ss" data-slug="sjogren">
+      <div class="sc-main">
+        <div class="sc-top">
+          <div class="sc-t">
+            <span class="sico" style="background:var(--ssl)">💧</span>
+            <div>
+              <div class="sc-name">干燥综合征 · ESSDAI &amp; ESSPRI</div>
+              <div class="sc-sub">12 器官域系统活动度 + 近 2 周患者 3 项自评</div>
+            </div>
+          </div>
+          <span class="go" style="background:var(--ssl);color:var(--ss)">评估 →</span>
+        </div>
+        <div class="sc-desc">支持医师全身系统评估（0–123 分）与患者干燥、疲劳、疼痛自评（0–10 分）联合或单独使用，自动给出表型分层与 MCII 疗效判定。</div>
+        <div class="cuts">
+          <span class="cut" style="background:var(--gl);color:var(--g)">ESSDAI &lt;5 低</span>
+          <span class="cut" style="background:var(--ol);color:var(--o)">5–13 中</span>
+          <span class="cut" style="background:var(--rl);color:var(--r)">≥14 高</span>
+          <span class="cut" style="background:#eef2ff;color:#4f46e5">ESSPRI &lt;5 PASS</span>
+        </div>
+      </div>
+      <div class="sc-foot"><span id="st_sjogren">本机暂无保存记录</span><span id="df_sjogren"></span></div>
+    </a>
+
+    <!-- 跨病种最近评估记录 -->
+    <div class="card">
+      <div class="card-h">
+        <span class="t"><span class="ico">🗂</span><span>本机最近评估记录</span></span>
+        <span class="sub" id="totalCnt">共 0 条</span>
+      </div>
+      <div class="fpills" id="fpills">
+        <button class="on" data-f="all">全部</button>
+        <button data-f="sledai">🦋 狼疮</button>
+        <button data-f="das28">✋ 类风湿</button>
+        <button data-f="sjogren">💧 干燥</button>
+      </div>
+      <div id="recentList"></div>
+      <div class="btools">
+        <button class="btn" id="exportBtn">📤 导出记录备份</button>
+        <button class="btn" id="importBtn">📥 导入恢复</button>
+        <input type="file" id="importFile" accept=".json,application/json" hidden>
+      </div>
+    </div>
+
+    <!-- 分级阈值速查表 -->
+    <div class="card">
+      <div class="card-h"><span class="t"><span class="ico">📐</span><span>常用量表分级与有效改善速查</span></span></div>
+      <table class="qtable">
+        <tr><th>量表</th><th>分级阈值</th><th>临床达标 / 有效改善</th></tr>
+        <tr><td><b style="color:var(--sle)">SLEDAI-2000</b></td><td>0–4 无 · 5–9 轻<br>10–14 中 · ≥15 重</td><td>维持低活动 / 临床缓解（0–4 分）</td></tr>
+        <tr><td><b style="color:var(--ra)">DAS28</b></td><td>&lt;2.6 缓解 · ≤3.2 低<br>≤5.1 中 · &gt;5.1 高</td><td>T2T 目标：缓解或低度活动；EULAR 改善 &gt;1.2 且 ≤3.2 为良好应答</td></tr>
+        <tr><td><b style="color:var(--ra)">CDAI / SDAI</b></td><td>CDAI ≤2.8 / ≤10 / ≤22<br>SDAI ≤3.3 / ≤11 / ≤26</td><td>CDAI ≤2.8 或 SDAI ≤3.3 为临床缓解</td></tr>
+        <tr><td><b style="color:var(--ss)">ESSDAI</b></td><td>&lt;5 低（0 无）<br>5–13 中 · ≥14 高</td><td>目标 ESSDAI &lt;5；下降 ≥3 分为最小临床重要改善（MCII）</td></tr>
+        <tr><td><b style="color:var(--ss)">ESSPRI</b></td><td>&lt;5.0 可接受（PASS）<br>≥5.0 症状较重</td><td>下降 ≥1.0 分或 ≥15% 为最小临床重要改善（MCII）</td></tr>
+      </table>
+    </div>
+
+    <!-- 添加到主屏幕提示 -->
+    <div class="card">
+      <div class="card-h"><span class="t"><span class="ico">📱</span><span>放到手机桌面（像 App 一样使用）</span></span></div>
+      <div class="pwa">
+        1. 用 iPhone <b>Safari</b> 打开本总入口页面；<br>
+        2. 点击底部中间的 <b>「分享」</b> 图标 → 选择 <b>「添加到主屏幕」</b>；<br>
+        3. 从桌面「风湿量表」图标打开后，在任意量表的<b>最顶部深色导航栏</b>即可随时一键切换到另外两个量表或返回总入口。
+      </div>
+    </div>
+
+    <p class="disc">所有评估数据仅保存在您当前手机浏览器本地，不会上传服务器。<br>本工具集仅供专业医务人员临床辅助参考，不能替代医师诊疗判断。</p>
+  </div>
+  <div class="toast" id="toast"></div>
+</div>
+
+<script>
+(function(){
+  var BASE=(location.protocol==='file:')?'https://utyeudjgeusjd1.github.io':'';
+  function urlOf(slug,hash){return (BASE+(slug?'/'+slug+'/':'/'))+(hash||'')}
+  var $=function(id){return document.getElementById(id)};
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function getLS(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+  function setLS(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
+
+  /* 绑定链接，兼容 iOS 主屏幕独立模式 */
+  function bindLinks(root){
+    root.querySelectorAll('a[data-slug]').forEach(function(a){
+      var u=urlOf(a.getAttribute('data-slug'),a.getAttribute('data-hash')||'');
+      a.setAttribute('href',u);
+      a.onclick=function(e){if(window.navigator.standalone){e.preventDefault();location.href=u}};
+    });
+  }
+  bindLinks(document);
+
+  /* 读取三套工具的草稿与历史记录 */
+  var SLE_L=['基本无活动','轻度活动','中度活动','重度活动'], SLE_C=['#16a34a','#ca8a04','#ea580c','#dc2626'];
+  var DAS_L=['临床缓解','低度活动','中度活动','高度活动'], DAS_C=['#16a34a','#ca8a04','#ea580c','#dc2626'];
+  var DAI_L=['低度活动','中度活动','高度活动'], DAI_C=['#16a34a','#ea580c','#dc2626'];
+
+  var filter='all';
+  function pName(p){return p&&((p.name||'未填写姓名')+(p.id?'（'+p.id+'）':''))||'未填写姓名'}
+
+  function loadAll(){
+    var hSle=getLS('sledai2k_history',[]), hDas=getLS('das28_history',[]), hSs=getLS('sjogren_history',[]);
+    var dSle=getLS('sledai2k_draft',null), dDas=getLS('das28_draft',null), dSs=getLS('sjogren_draft',null);
+
+    // 卡片底部状态
+    if(hSle.length){var r=hSle[hSle.length-1];$('st_sledai').textContent='已存 '+hSle.length+' 条 · 最近：'+r.date+'（'+r.sc+'分 '+SLE_L[r.li||0]+'）'}
+    else $('st_sledai').textContent='本机暂无保存记录';
+    $('df_sledai').innerHTML=(dSle&&dSle.sel&&dSle.sel.length)?'<span class="draft-pill">草稿 '+dSle.sel.length+' 项</span>':'';
+
+    if(hDas.length){var r2=hDas[hDas.length-1];$('st_das28').textContent='已存 '+hDas.length+' 条 · 最近：'+r2.date+'（'+Number(r2.pv).toFixed(2)+' '+DAS_L[r2.pg||0]+'）'}
+    else $('st_das28').textContent='本机暂无保存记录';
+    var dasCnt=(dDas?((dDas.T||[]).length+(dDas.S||[]).length):0);
+    $('df_das28').innerHTML=dasCnt?'<span class="draft-pill">草稿已选关节</span>':'';
+
+    if(hSs.length){var r3=hSs[hSs.length-1];
+      var ssTxt=[r3.dTotal!=null?'DAI '+r3.dTotal:null, r3.pMean!=null?'PRI '+Number(r3.pMean).toFixed(1):null].filter(Boolean).join('/');
+      $('st_sjogren').textContent='已存 '+hSs.length+' 条 · 最近：'+r3.date+'（'+ssTxt+'）'}
+    else $('st_sjogren').textContent='本机暂无保存记录';
+    var ssDraft=false;
+    if(dSs){
+      if(dSs.dai)Object.keys(dSs.dai).forEach(function(k){if(dSs.dai[k]>0)ssDraft=true});
+      if(dSs.pri)Object.keys(dSs.pri).forEach(function(k){if(dSs.pri[k]!=null)ssDraft=true});
+    }
+    $('df_sjogren').innerHTML=ssDraft?'<span class="draft-pill">有未清空草稿</span>':'';
+
+    // 合并时间线
+    var all=[];
+    hSle.forEach(function(x){all.push({slug:'sledai',tag:'🦋 狼疮',ts:x.ts||0,date:x.date||'',who:pName(x.p),
+      val:String(x.sc),sub:'SLEDAI',c:SLE_C[x.li||0],lvl:SLE_L[x.li||0]})});
+    hDas.forEach(function(x){all.push({slug:'das28',tag:'✋ 类风湿',ts:x.ts||0,date:x.date||'',who:pName(x.p),
+      val:Number(x.pv).toFixed(2),sub:'DAS28-'+(x.pk||'ESR'),c:DAS_C[x.pg||0],lvl:DAS_L[x.pg||0]})});
+    hSs.forEach(function(x){
+      var hasD=(x.dTotal!=null), v=hasD?String(x.dTotal):(x.pMean!=null?Number(x.pMean).toFixed(1):'—');
+      var c=hasD?DAI_C[x.dg||0]:(x.pPass?'#16a34a':'#ea580c');
+      var lv=hasD?(DAI_L[x.dg||0]+(x.pMean!=null?' · PRI '+Number(x.pMean).toFixed(1):'')):(x.pPass?'PASS':'症状较重');
+      all.push({slug:'sjogren',tag:'💧 干燥',ts:x.ts||0,date:x.date||'',who:pName(x.p),val:v,sub:hasD?'ESSDAI':'ESSPRI',c:c,lvl:lv});
+    });
+    all.sort(function(a,b){return (b.date>a.date?1:b.date<a.date?-1:0)||(b.ts-a.ts)});
+    $('totalCnt').textContent='共 '+all.length+' 条';
+
+    var shown=filter==='all'?all:all.filter(function(x){return x.slug===filter});
+    if(!shown.length){
+      $('recentList').innerHTML='<div class="empty">暂无评估记录 · 在任一量表结果页点击「保存记录」后会汇总在此</div>';
+      return;
+    }
+    $('recentList').innerHTML=shown.slice(0,10).map(function(x){
+      return '<a class="hrow" data-slug="'+x.slug+'" data-hash="#history">'+
+        '<div class="hbadge" style="background:'+x.c+'"><small>'+esc(x.sub)+'</small>'+esc(x.val)+'</div>'+
+        '<div class="hm"><div class="a">'+esc(x.who)+' <span style="font-size:12px;color:'+x.c+'">'+esc(x.lvl)+'</span></div>'+
+        '<div class="b">'+esc(x.tag)+' · '+esc(x.date)+'</div></div><span style="color:var(--faint);font-size:13px">查看 ›</span></a>';
+    }).join('');
+    bindLinks($('recentList'));
+  }
+
+  $('fpills').addEventListener('click',function(e){
+    var b=e.target.closest('button[data-f]');if(!b)return;
+    filter=b.dataset.f;
+    document.querySelectorAll('#fpills button').forEach(function(x){x.classList.toggle('on',x===b)});
+    loadAll();
+  });
+
+  /* 备份导出与导入 */
+  $('exportBtn').onclick=function(){
+    var data={version:1,exportedAt:new Date().toISOString(),
+      sledai2k_history:getLS('sledai2k_history',[]),
+      das28_history:getLS('das28_history',[]),
+      sjogren_history:getLS('sjogren_history',[])};
+    var cnt=data.sledai2k_history.length+data.das28_history.length+data.sjogren_history.length;
+    if(!cnt){toast('当前本机暂无已保存的记录可导出');return}
+    var blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    a.download='rheum_records_'+new Date().toISOString().slice(0,10)+'.json';
+    document.body.appendChild(a);a.click();document.body.removeChild(a);
+    toast('已导出 '+cnt+' 条评估记录备份');
+  };
+  $('importBtn').onclick=function(){$('importFile').click()};
+  $('importFile').onchange=function(e){
+    var f=e.target.files&&e.target.files[0];if(!f)return;
+    var rd=new FileReader();
+    rd.onload=function(){
+      try{
+        var d=JSON.parse(rd.result), added=0;
+        ['sledai2k_history','das28_history','sjogren_history'].forEach(function(k){
+          if(Array.isArray(d[k])){
+            var cur=getLS(k,[]), seen={};
+            cur.forEach(function(x){seen[x.ts]=1});
+            d[k].forEach(function(x){if(x&&!seen[x.ts]){cur.push(x);added++}});
+            setLS(k,cur);
+          }
+        });
+        loadAll();toast('✅ 导入成功，新增 '+added+' 条记录');
+      }catch(err){toast('备份文件格式无效')}
+      $('importFile').value='';
+    };
+    rd.readAsText(f);
+  };
+
+  function toast(m){var t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove('show')},1800)}
+  window.addEventListener('pageshow',loadAll);
+  loadAll();
+})();
+</script>
+</body>
+</html>
