@@ -18,6 +18,7 @@
     --ra:#0f766e;  --ral:#e6f6f4;
     --ss:#0369a1;  --ssl:#e0f2fe;
     --as:#9a3412;  --asl:#ffedd5;
+    --iim:#be123c; --iiml:#ffe4e6;
     --g:#16a34a; --gl:#e7f7ec; --y:#ca8a04; --yl:#fdf6dc;
     --o:#ea580c; --ol:#fdeee4; --r:#dc2626; --rl:#fde8e8;
   }
@@ -29,9 +30,9 @@
   a{color:inherit;text-decoration:none}
   [hidden]{display:none!important}
 
-  /* 置顶 5 栏全局切换条（与四个子工具保持一致） */
-  .gnav{position:sticky;top:0;z-index:30;background:rgba(20,30,48,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:calc(6px + env(safe-area-inset-top)) 6px 6px;display:grid;grid-template-columns:repeat(5,1fr);gap:3px;border-bottom:1px solid rgba(255,255,255,.08)}
-  .gnav a{display:flex;align-items:center;justify-content:center;gap:2px;padding:7px 1px;border-radius:8px;font-size:12px;font-weight:600;color:rgba(255,255,255,.74);white-space:nowrap;transition:all .15s}
+  /* 置顶 6 栏全局切换条（与五个子工具保持一致） */
+  .gnav{position:sticky;top:0;z-index:30;background:rgba(20,30,48,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:calc(6px + env(safe-area-inset-top)) 4px 6px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;border-bottom:1px solid rgba(255,255,255,.08)}
+  .gnav a{display:flex;align-items:center;justify-content:center;gap:1px;padding:7px 1px;border-radius:8px;font-size:11.5px;font-weight:600;color:rgba(255,255,255,.76);white-space:nowrap;letter-spacing:-.2px;transition:all .15s}
   .gnav a:active{opacity:.8}
   .gnav a.on{background:#fff;color:#162033;font-weight:700;box-shadow:0 1px 4px rgba(0,0,0,.2)}
 
@@ -49,6 +50,7 @@
   .scard.ra{border-top-color:var(--ra)}
   .scard.ss{border-top-color:var(--ss)}
   .scard.as{border-top-color:var(--as)}
+  .scard.iim{border-top-color:var(--iim)}
   .sc-main{padding:15px 16px 12px}
   .sc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
   .sc-t{display:flex;align-items:center;gap:11px;min-width:0}
@@ -68,12 +70,12 @@
   .sub{font-size:12px;color:var(--mute);font-weight:400}
 
   /* 跨病种记录筛选 */
-  .fpills{display:flex;gap:4px;padding:0 14px 10px;overflow-x:auto;scrollbar-width:none}
+  .fpills{display:flex;gap:3px;padding:0 10px 10px;overflow-x:auto;scrollbar-width:none}
   .fpills::-webkit-scrollbar{display:none}
-  .fpills button{flex:1;padding:5px 4px;border-radius:999px;font-size:12px;font-weight:600;background:#eef2f7;color:var(--mute);white-space:nowrap;text-align:center}
+  .fpills button{flex:1 0 auto;padding:5px 4px;border-radius:999px;font-size:11.5px;font-weight:600;background:#eef2f7;color:var(--mute);white-space:nowrap;text-align:center;letter-spacing:-.2px}
   .fpills button.on{background:#1e3a5f;color:#fff}
   .hrow{display:flex;align-items:center;gap:10px;padding:11px 16px;border-top:1px solid var(--line)}
-  .hbadge{min-width:54px;height:42px;padding:0 6px;border-radius:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:14.5px;line-height:1.1;flex:none}
+  .hbadge{min-width:56px;height:42px;padding:0 6px;border-radius:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:14px;line-height:1.1;flex:none}
   .hbadge small{font-size:9.5px;font-weight:600;opacity:.9}
   .hm{flex:1;min-width:0}
   .hm .a{font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -96,18 +98,19 @@
 <body>
 <div class="app">
 
-  <!-- 全局置顶 5 栏切换条 -->
+  <!-- 全局置顶 6 栏切换条 -->
   <nav class="gnav" aria-label="量表切换">
     <a class="on" data-slug="">🏠 总览</a>
     <a data-slug="sledai">🦋 狼疮</a>
     <a data-slug="das28">✋ 类风湿</a>
     <a data-slug="sjogren">💧 干燥</a>
     <a data-slug="asdas">🦴 强直</a>
+    <a data-slug="myositis">💪 肌病</a>
   </nav>
 
   <div class="hero">
     <h1>风湿免疫科常用评估量表</h1>
-    <p>狼疮 · 类风湿 · 干燥综合征 · 强直性脊柱炎一站式工具</p>
+    <p>狼疮 · 类风湿 · 干燥综合征 · 强直 · 炎性肌病一站式工具</p>
     <span class="badge">🔖 收藏本页或添加到主屏幕，顶部随时一键切换</span>
   </div>
 
@@ -210,6 +213,31 @@
       <div class="sc-foot"><span id="st_asdas">本机暂无保存记录</span><span id="df_asdas"></span></div>
     </a>
 
+    <!-- 5. 特发性炎性肌病 MMT-8 & IMACS / TIS -->
+    <a class="card scard iim" data-slug="myositis">
+      <div class="sc-main">
+        <div class="sc-top">
+          <div class="sc-t">
+            <span class="sico" style="background:var(--iiml)">💪</span>
+            <div>
+              <div class="sc-name">炎性肌病 · MMT-8 &amp; TIS</div>
+              <div class="sc-sub">人体 8 肌群图示 · IMACS / MYOACT · ACR/EULAR 疗效</div>
+            </div>
+          </div>
+          <span class="go" style="background:var(--iiml);color:var(--iim)">评估 →</span>
+        </div>
+        <div class="sc-desc">支持皮肌炎/多发性肌炎/抗合成酶综合征/坏死性肌病的 Kendall 0–10 徒手肌力测试（单侧 80 / 双侧 150）、肌外 6 系统 VAS 与 2016 ACR/EULAR 改善总分（TIS）。</div>
+        <div class="cuts">
+          <span class="cut" style="background:var(--gl);color:var(--g)">MMT ≥97.5% 正常</span>
+          <span class="cut" style="background:var(--yl);color:#a16207">85–97% 轻度无力</span>
+          <span class="cut" style="background:var(--ol);color:var(--o)">60–84% 中度</span>
+          <span class="cut" style="background:var(--rl);color:var(--r)">&lt;60% 重度</span>
+          <span class="cut" style="background:#eef2ff;color:#4f46e5">TIS ≥20/40/60</span>
+        </div>
+      </div>
+      <div class="sc-foot"><span id="st_myositis">本机暂无保存记录</span><span id="df_myositis"></span></div>
+    </a>
+
     <!-- 跨病种最近评估记录 -->
     <div class="card">
       <div class="card-h">
@@ -222,6 +250,7 @@
         <button data-f="das28">✋ 类风湿</button>
         <button data-f="sjogren">💧 干燥</button>
         <button data-f="asdas">🦴 强直</button>
+        <button data-f="myositis">💪 肌病</button>
       </div>
       <div id="recentList"></div>
       <div class="btools">
@@ -243,6 +272,8 @@
         <tr><td><b style="color:var(--ss)">ESSPRI</b></td><td>&lt;5.0 可接受（PASS）<br>≥5.0 症状较重</td><td>下降 ≥1.0 分或 ≥15% 为最小临床重要改善（MCII）</td></tr>
         <tr><td><b style="color:var(--as)">ASDAS</b></td><td>&lt;1.3 不活动 · &lt;2.1 低<br>2.1–3.5 高 · &gt;3.5 极高</td><td>目标 &lt;1.3（或 &lt;2.1）；下降 ≥1.1 重要改善（CII），≥2.0 显著改善（MI）</td></tr>
         <tr><td><b style="color:var(--as)">BASDAI</b></td><td>&lt;4.0 低度活动<br>≥4.0 活动期</td><td>较基线下降 ≥50%（BASDAI 50）或下降 ≥2.0 分为有效应答</td></tr>
+        <tr><td><b style="color:var(--iim)">MMT-8 肌力</b></td><td>≥97.5% 正常 · 85–97% 轻<br>60–84% 中 · &lt;60% 重</td><td>单侧满分 80（≥78 基本正常）/ 双侧 150；配合肌酶与肌外 VAS 评估非活动期</td></tr>
+        <tr><td><b style="color:var(--iim)">肌炎 TIS</b></td><td>0–100 分（IMACS 6 项核心集加权）</td><td>2016 ACR/EULAR：成人 ≥20 轻度、≥40 中度、≥60 显著改善（JDM ≥30/45/70）</td></tr>
       </table>
     </div>
 
@@ -252,7 +283,7 @@
       <div class="pwa">
         1. 用 iPhone <b>Safari</b> 打开本总入口页面；<br>
         2. 点击底部中间的 <b>「分享」</b> 图标 → 选择 <b>「添加到主屏幕」</b>；<br>
-        3. 从桌面「风湿量表」图标打开后，在任意量表的<b>最顶部深色导航栏</b>即可随时一键切换四套量表或返回总览。
+        3. 从桌面「风湿量表」图标打开后，在任意量表的<b>最顶部深色导航栏</b>即可随时一键切换五套量表或返回总览。
       </div>
     </div>
 
@@ -283,13 +314,15 @@
   var DAS_L=['临床缓解','低度活动','中度活动','高度活动'], DAS_C=['#16a34a','#ca8a04','#ea580c','#dc2626'];
   var DAI_L=['低度活动','中度活动','高度活动'], DAI_C=['#16a34a','#ea580c','#dc2626'];
   var ASD_L=['疾病不活动','低度活动','高度活动','极高度活动'], ASD_C=['#16a34a','#ca8a04','#ea580c','#dc2626'];
+  var MMT_L=['肌力基本正常','轻度肌无力','中度肌无力','重度肌无力'], MMT_C=['#16a34a','#ca8a04','#ea580c','#dc2626'];
+  var TIS_L=['无明显改善','轻度改善','中度改善','显著改善'], TIS_C=['#6d5a62','#ca8a04','#0284c7','#16a34a'];
 
   var filter='all';
   function pName(p){return p&&((p.name||'未填写姓名')+(p.id?'（'+p.id+'）':''))||'未填写姓名'}
 
   function loadAll(){
-    var hSle=getLS('sledai2k_history',[]), hDas=getLS('das28_history',[]), hSs=getLS('sjogren_history',[]), hAs=getLS('asdas_history',[]);
-    var dSle=getLS('sledai2k_draft',null), dDas=getLS('das28_draft',null), dSs=getLS('sjogren_draft',null), dAs=getLS('asdas_draft',null);
+    var hSle=getLS('sledai2k_history',[]), hDas=getLS('das28_history',[]), hSs=getLS('sjogren_history',[]), hAs=getLS('asdas_history',[]), hIim=getLS('myositis_history',[]);
+    var dSle=getLS('sledai2k_draft',null), dDas=getLS('das28_draft',null), dSs=getLS('sjogren_draft',null), dAs=getLS('asdas_draft',null), dIim=getLS('myositis_draft',null);
 
     if(hSle.length){var r=hSle[hSle.length-1];$('st_sledai').textContent='已存 '+hSle.length+' 条 · 最近：'+r.date+'（'+r.sc+'分 '+SLE_L[r.li||0]+'）'}
     else $('st_sledai').textContent='本机暂无保存记录';
@@ -322,6 +355,17 @@
     }
     $('df_asdas').innerHTML=asDraft?'<span class="draft-pill">有未清空草稿</span>':'';
 
+    if(hIim.length){var r5=hIim[hIim.length-1];
+      var iimTxt=[r5.mmt!=null?'MMT '+r5.mmt+'/'+(r5.mmtMax||80):null, r5.tis!=null?'TIS '+r5.tis:(r5.phga!=null?'PhGA '+Number(r5.phga).toFixed(1):null)].filter(Boolean).join('/');
+      $('st_myositis').textContent='已存 '+hIim.length+' 条 · 最近：'+r5.date+'（'+iimTxt+'）'}
+    else $('st_myositis').textContent='本机暂无保存记录';
+    var iimDraft=false;
+    if(dIim){
+      if(dIim.mmtR)Object.keys(dIim.mmtR).forEach(function(k){if(dIim.mmtR[k]!=null)iimDraft=true});
+      if(dIim.phga||dIim.ext||dIim.enz||dIim.b_phga||dIim.b_mmt)iimDraft=true;
+    }
+    $('df_myositis').innerHTML=iimDraft?'<span class="draft-pill">有未清空草稿</span>':'';
+
     var all=[];
     hSle.forEach(function(x){all.push({slug:'sledai',tag:'🦋 狼疮',ts:x.ts||0,date:x.date||'',who:pName(x.p),
       val:String(x.sc),sub:'SLEDAI',c:SLE_C[x.li||0],lvl:SLE_L[x.li||0]})});
@@ -339,6 +383,17 @@
       var lv=hasA?(ASD_L[x.pg||0]+(x.basdai!=null?' · BASDAI '+Number(x.basdai).toFixed(1):'')):(x.bActive?'BASDAI 活动期':'BASDAI 低活动');
       all.push({slug:'asdas',tag:'🦴 强直',ts:x.ts||0,date:x.date||'',who:pName(x.p),val:v,sub:hasA?'ASDAS':'BASDAI',c:c,lvl:lv});
     });
+    hIim.forEach(function(x){
+      var hasM=(x.mmt!=null), hasT=(x.tis!=null);
+      var v=hasM?(x.mmt+'/'+(x.mmtMax||80)):(hasT?String(x.tis):(x.phga!=null?Number(x.phga).toFixed(1):'—'));
+      var sub=hasM?'MMT-8':(hasT?'TIS':'PhGA');
+      var c=hasM?MMT_C[x.mg||0]:(hasT?TIS_C[x.tg||0]:'#be123c');
+      var lvParts=[];
+      if(hasM)lvParts.push(MMT_L[x.mg||0]);
+      if(hasT)lvParts.push('TIS '+x.tis+'('+TIS_L[x.tg||0]+')');
+      else if(x.phga!=null)lvParts.push('PhGA '+Number(x.phga).toFixed(1));
+      all.push({slug:'myositis',tag:'💪 肌病',ts:x.ts||0,date:x.date||'',who:pName(x.p),val:v,sub:sub,c:c,lvl:lvParts.join(' · ')||'已评估'});
+    });
     all.sort(function(a,b){return (b.date>a.date?1:b.date<a.date?-1:0)||(b.ts-a.ts)});
     $('totalCnt').textContent='共 '+all.length+' 条';
 
@@ -347,7 +402,7 @@
       $('recentList').innerHTML='<div class="empty">暂无评估记录 · 在任一量表结果页点击「保存记录」后会汇总在此</div>';
       return;
     }
-    $('recentList').innerHTML=shown.slice(0,12).map(function(x){
+    $('recentList').innerHTML=shown.slice(0,15).map(function(x){
       return '<a class="hrow" data-slug="'+x.slug+'" data-hash="#history">'+
         '<div class="hbadge" style="background:'+x.c+'"><small>'+esc(x.sub)+'</small>'+esc(x.val)+'</div>'+
         '<div class="hm"><div class="a">'+esc(x.who)+' <span style="font-size:12px;color:'+x.c+'">'+esc(x.lvl)+'</span></div>'+
@@ -363,9 +418,9 @@
     loadAll();
   });
 
-  var ALL_KEYS=['sledai2k_history','das28_history','sjogren_history','asdas_history'];
+  var ALL_KEYS=['sledai2k_history','das28_history','sjogren_history','asdas_history','myositis_history'];
   $('exportBtn').onclick=function(){
-    var data={version:2,exportedAt:new Date().toISOString()}, cnt=0;
+    var data={version:3,exportedAt:new Date().toISOString()}, cnt=0;
     ALL_KEYS.forEach(function(k){data[k]=getLS(k,[]);cnt+=data[k].length});
     if(!cnt){toast('当前本机暂无已保存的记录可导出');return}
     var blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
